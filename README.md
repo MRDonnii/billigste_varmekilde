@@ -1,10 +1,31 @@
-![Billigste Varmekilde](assets/banner.svg)
+![Billigste Varmekilde logo](assets/logo.png)
 
-# Billigste Varmekilde til Home Assistant
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://hacs.xyz/)
+[![CI](https://img.shields.io/github/actions/workflow/status/MRDonnii/billigste_varmekilde/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/MRDonnii/billigste_varmekilde/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/MRDonnii/billigste_varmekilde?include_prereleases&style=for-the-badge)](https://github.com/MRDonnii/billigste_varmekilde/releases)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Integration-18BCF2.svg?style=for-the-badge&logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 
-**Billigste Varmekilde** er en Home Assistant HACS-integration, der løbende beregner den reelle varmepris i **kr/kWh leveret varme** for din primære varmekilde (fjernvarme, gas, olie eller andet) sammenlignet med din luft-til-luft eller luft-til-vand varmepumpe.
+# Billigste Varmekilde
 
-Integrationen kan køre i **ren anbefalingstilstand** eller med **valgfri automatisk styring** af dine varmepumper — komplet med pris- og tidshysterese, forvarmningsvindue, sikkerhedsgrænser, manuel override-pause samt valgfri overvågning af **fjernvarme-afkøling (ΔT)** og dags-/månedsopsummering.
+**Billigste Varmekilde** er en Home Assistant-integration (HACS), der time for time beregner den reelle pris pr. leveret kWh varme (`kr/kWh varme`) for din primære varmekilde (fjernvarme, gas eller olie) sammenlignet med din varmepumpe korrigeret for udetemperatur og aktuel elpris.
+
+---
+
+## Hvad gør den & hvad bruges den til?
+
+Når elprisen svinger fra 0,50 kr til 4,50 kr/kWh i løbet af døgnet — og varmepumpens virkningsgrad (COP) samtidig ændrer sig med udetemperaturen — er det umuligt at gætte i hovedet, hvad der er billigst lige nu.
+
+- **Reelle tal i stedet for mavefornemmelse:** Indregner både spotpris/tariffer, fast pris på fjernvarme/gas/olie samt varmepumpens faktiske COP-kurve ved aktuel udetemperatur.
+- **Rådgivning eller fuld automatik:** Brug den som ren anbefaling på dit dashboard, eller lad den skifte varmepumpen til/fra automatisk med indbygget hysterese og minimum-køretid, så kompressoren skånes.
+- **Direkte synlig besparelse:** Se præcis hvornår det betaler sig at skifte, og undgå at varme dyrt i kogespidsen.
+- **Hvem er den til?** Boligejere med både luft-til-luft/luft-til-vand varmepumpe og fjernvarme, gas- eller oliefyr.
+
+## Tilhørende dashboard-kort
+
+Integrationen har sit eget skræddersyede Lovelace-kort i kortpakken **[MRDonnii/ha-smart-home-cards](https://github.com/MRDonnii/ha-smart-home-cards)** (installeres nemt via HACS):
+
+- **Dedikeret kort:** `custom:ha-heat-economy-card` — viser live-status, nøgletal og hurtige betjeningsknapper i et gennemført, mobilvenligt design.
+- **Samlet hus-overblik (`custom:ha-hus-helbred-card`):** Indgår også som en del af det samlede sundheds- og driftsoverblik i `ha-smart-home-cards`, så du kan se husets tilstand på ét kort.
 
 ---
 
