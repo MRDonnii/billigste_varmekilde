@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Billigste Varmekilde – Home Assistant integration">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="accentWarm" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#334155" stroke-opacity="0.28" stroke-width="1">
+    <line x1="60" y1="70" x2="1140" y2="70"/>
+    <line x1="60" y1="290" x2="1140" y2="290"/>
+  </g>
+
+  <!-- Title block -->
+  <text x="64" y="116" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="44" font-weight="700">
+    Billigste Varmekilde
+  </text>
+  <text x="64" y="154" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20">
+    Home Assistant HACS-integration til varmeøkonomi, COP-kurve &amp; fjernvarme-afkøling
+  </text>
+
+  <!-- Formula pill -->
+  <rect x="64" y="182" width="520" height="46" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="84" y="211" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">
+    Varmepris (kr/kWh) = Elpris / COP(T_ude)  vs.  Primærpris
+  </text>
+
+  <!-- Feature badges -->
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="600">
+    <rect x="64" y="246" width="142" height="32" rx="16" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="135" y="267" text-anchor="middle" fill="#7dd3fc">4-punkts COP</text>
+
+    <rect x="218" y="246" width="154" height="32" rx="16" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="295" y="267" text-anchor="middle" fill="#6ee7b7">Pris- &amp; tidshysterese</text>
+
+    <rect x="384" y="246" width="158" height="32" rx="16" fill="#f97316" fill-opacity="0.18" stroke="#fb923c" stroke-opacity="0.5"/>
+    <text x="463" y="267" text-anchor="middle" fill="#fdba74">ΔT &amp; månedsrapport</text>
+  </g>
+
+  <!-- Right side mini COP & price comparison chart -->
+  <rect x="648" y="54" width="492" height="252" rx="18" fill="#0b1220" stroke="#334155" stroke-width="1.5"/>
+  <text x="676" y="88" fill="#e2e8f0" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="600">
+    Eksempel: COP-kurve &amp; varmepris
+  </text>
+
+  <!-- Chart axes -->
+  <line x1="690" y1="248" x2="1108" y2="248" stroke="#475569" stroke-width="1.5"/>
+  <line x1="690" y1="112" x2="690" y2="248" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Primary heat price horizontal reference line -->
+  <line x1="690" y1="172" x2="1108" y2="172" stroke="url(#accentWarm)" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="1104" y="164" text-anchor="end" fill="#fdba74" font-family="system-ui, sans-serif" font-size="12" font-weight="600">
+    Fjernvarme / Gas (reference)
+  </text>
+
+  <!-- Heat pump COP curve rising with outdoor temp -->
+  <polyline
+    fill="none"
+    stroke="url(#accentBlue)"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    points="710,224 830,202 950,158 1085,124"
+  />
+  <!-- Data points -->
+  <g fill="#0f172a" stroke="#38bdf8" stroke-width="3">
+    <circle cx="710" cy="224" r="6"/>
+    <circle cx="830" cy="202" r="6"/>
+    <circle cx="950" cy="158" r="6"/>
+    <circle cx="1085" cy="124" r="6"/>
+  </g>
+
+  <!-- Point labels -->
+  <g fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+    <text x="710" y="268">−7 °C</text>
+    <text x="830" y="268">+2 °C</text>
+    <text x="950" y="268">+7 °C</text>
+    <text x="1085" y="268">+12 °C</text>
+  </g>
+  <g fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+    <text x="710" y="210">COP 2,6</text>
+    <text x="830" y="188">COP 3,0</text>
+    <text x="950" y="144">COP 3,7</text>
+    <text x="1085" y="112">COP 4,4</text>
+  </g>
+
+  <text x="676" y="290" fill="#64748b" font-family="system-ui, sans-serif" font-size="12">
+    Varmepumpe billigst under break-even · Sikker automatik med manuel pause
+  </text>
+</svg>

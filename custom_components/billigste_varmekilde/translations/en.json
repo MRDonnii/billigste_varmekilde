@@ -1,0 +1,221 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Billigste Varmekilde is already configured."
+    },
+    "step": {
+      "user": {
+        "title": "Heat sources and sensors",
+        "description": "Select your primary heat source, electricity price sensor, and outdoor temperature sensor.",
+        "data": {
+          "primary_source_type": "Primary heat source",
+          "primary_fixed_price": "Fixed / fallback heat price (kr/kWh)",
+          "primary_price_entity": "Primary heat price sensor (optional)",
+          "electricity_price_entity": "Current electricity price sensor (incl. tariffs & VAT)",
+          "tomorrow_price_entity": "Tomorrow electricity price sensor (optional)",
+          "outdoor_temp_entity": "Outdoor temperature sensor",
+          "outdoor_temp_backup_entity": "Backup outdoor temperature sensor (optional)",
+          "price_resolution": "Time-series price resolution"
+        }
+      },
+      "cop": {
+        "title": "COP curve and hysteresis",
+        "description": "Configure the four-point heat pump COP curve, switching margin, and anti-chatter delays.",
+        "data": {
+          "cop_minus7": "COP at −7 °C",
+          "cop_plus2": "COP at +2 °C",
+          "cop_plus7": "COP at +7 °C",
+          "cop_plus12": "COP at +12 °C",
+          "price_margin": "Price margin before switching to heat pump (%)",
+          "min_on_delay_minutes": "Delay before turning on (min)",
+          "min_off_delay_minutes": "Delay before turning off (min)",
+          "heat_loss_w_per_k": "House heat loss (W/K)",
+          "heat_pump_capacity_kw": "Total heat pump thermal capacity (kW)",
+          "preheat_hours": "Preheat window length (hours)",
+          "preheat_horizon_hours": "Lookahead horizon for cheapest window (hours)",
+          "preheat_max_outdoor_temp": "Max outdoor temperature for preheating (°C)"
+        }
+      },
+      "control": {
+        "title": "Control and safety limits",
+        "description": "Choose recommendation-only mode or automatic heat pump control with safety limits.",
+        "data": {
+          "control_mode": "Operating mode",
+          "heat_pump_entities": "Heat pumps (climate entities)",
+          "room_thermostat_entities": "Linked room thermostats (optional, same order)",
+          "door_window_entities": "Door/window sensors blocking control (optional)",
+          "vacation_entity": "Vacation / house mode entity (optional)",
+          "vacation_state": "State value representing vacation",
+          "lead_kelvin": "Heat pump target temperature lead (K)",
+          "preheat_kelvin": "Extra temperature during preheat (K)",
+          "default_target_temp": "Default target temperature without thermostat (°C)",
+          "max_target_temp": "Absolute max target temperature (°C)",
+          "manual_pause_minutes": "Pause duration after manual override (min)"
+        }
+      },
+      "district_heating": {
+        "title": "District heating efficiency & report (optional)",
+        "description": "Add district heating sensors to track cooling (ΔT) and daily/monthly summaries. All fields are optional.",
+        "data": {
+          "dh_supply_temp_entity": "Supply temperature sensor (optional)",
+          "dh_return_temp_entity": "Return temperature sensor (optional)",
+          "dh_energy_entity": "District heating energy meter in kWh (optional)",
+          "dh_volume_entity": "District heating volume meter in m³ (optional)",
+          "dh_hot_water_energy_entity": "Hot water energy estimate in kWh (optional)",
+          "dh_min_cooling_k": "Minimum good cooling ΔT (K)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Billigste Varmekilde options",
+        "menu_options": {
+          "sources": "Heat sources and sensors",
+          "cop": "COP curve and hysteresis",
+          "control": "Control and safety limits",
+          "district_heating": "District heating efficiency & report"
+        }
+      },
+      "sources": {
+        "title": "Heat sources and sensors",
+        "data": {
+          "primary_source_type": "Primary heat source",
+          "primary_fixed_price": "Fixed / fallback heat price (kr/kWh)",
+          "primary_price_entity": "Primary heat price sensor (optional)",
+          "electricity_price_entity": "Current electricity price sensor (incl. tariffs & VAT)",
+          "tomorrow_price_entity": "Tomorrow electricity price sensor (optional)",
+          "outdoor_temp_entity": "Outdoor temperature sensor",
+          "outdoor_temp_backup_entity": "Backup outdoor temperature sensor (optional)",
+          "price_resolution": "Time-series price resolution"
+        }
+      },
+      "cop": {
+        "title": "COP curve and hysteresis",
+        "data": {
+          "cop_minus7": "COP at −7 °C",
+          "cop_plus2": "COP at +2 °C",
+          "cop_plus7": "COP at +7 °C",
+          "cop_plus12": "COP at +12 °C",
+          "price_margin": "Price margin before switching to heat pump (%)",
+          "min_on_delay_minutes": "Delay before turning on (min)",
+          "min_off_delay_minutes": "Delay before turning off (min)",
+          "heat_loss_w_per_k": "House heat loss (W/K)",
+          "heat_pump_capacity_kw": "Total heat pump thermal capacity (kW)",
+          "preheat_hours": "Preheat window length (hours)",
+          "preheat_horizon_hours": "Lookahead horizon for cheapest window (hours)",
+          "preheat_max_outdoor_temp": "Max outdoor temperature for preheating (°C)"
+        }
+      },
+      "control": {
+        "title": "Control and safety limits",
+        "data": {
+          "control_mode": "Operating mode",
+          "heat_pump_entities": "Heat pumps (climate entities)",
+          "room_thermostat_entities": "Linked room thermostats (optional, same order)",
+          "door_window_entities": "Door/window sensors blocking control (optional)",
+          "vacation_entity": "Vacation / house mode entity (optional)",
+          "vacation_state": "State value representing vacation",
+          "lead_kelvin": "Heat pump target temperature lead (K)",
+          "preheat_kelvin": "Extra temperature during preheat (K)",
+          "default_target_temp": "Default target temperature without thermostat (°C)",
+          "max_target_temp": "Absolute max target temperature (°C)",
+          "manual_pause_minutes": "Pause duration after manual override (min)"
+        }
+      },
+      "district_heating": {
+        "title": "District heating efficiency & report",
+        "data": {
+          "dh_supply_temp_entity": "Supply temperature sensor (optional)",
+          "dh_return_temp_entity": "Return temperature sensor (optional)",
+          "dh_energy_entity": "District heating energy meter in kWh (optional)",
+          "dh_volume_entity": "District heating volume meter in m³ (optional)",
+          "dh_hot_water_energy_entity": "Hot water energy estimate in kWh (optional)",
+          "dh_min_cooling_k": "Minimum good cooling ΔT (K)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "primary_source_type": {
+      "options": {
+        "fjernvarme": "District heating",
+        "gas": "Natural gas",
+        "olie": "Heating oil",
+        "andet": "Other primary heat source"
+      }
+    },
+    "price_resolution": {
+      "options": {
+        "auto": "Automatic (as provided by sensor)",
+        "quarter": "15-minute intervals",
+        "hour": "Hourly average"
+      }
+    },
+    "control_mode": {
+      "options": {
+        "anbefaling": "Recommendation only (no device control)",
+        "automatisk": "Automatic control (when Auto-switch is ON)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "billigste_varmekilde": {
+        "name": "Cheapest heat source"
+      },
+      "varmepumpe_pris": {
+        "name": "Heat pump heat price"
+      },
+      "fjernvarme_pris": {
+        "name": "Primary heat price"
+      },
+      "aktuel_cop": {
+        "name": "Current COP"
+      },
+      "besparelse_procent": {
+        "name": "Savings percent"
+      },
+      "besparelse_kr_kwh": {
+        "name": "Savings per kWh"
+      },
+      "besparelse_pr_time": {
+        "name": "Estimated savings per hour"
+      },
+      "billigste_vindue": {
+        "name": "Cheapest preheat window"
+      },
+      "fjernvarme_afkoling": {
+        "name": "District heating cooling"
+      },
+      "fjernvarme_rapport": {
+        "name": "District heating report status"
+      }
+    },
+    "binary_sensor": {
+      "varmepumpe_billigst": {
+        "name": "Heat pump cheapest"
+      },
+      "forvarm_nu": {
+        "name": "Preheat now"
+      },
+      "god_afkoling": {
+        "name": "Good cooling"
+      }
+    },
+    "switch": {
+      "auto_skift": {
+        "name": "Automatic switching"
+      }
+    },
+    "number": {
+      "pris_margin": {
+        "name": "Price margin"
+      },
+      "fjernvarme_pris": {
+        "name": "Fixed primary heat price"
+      }
+    }
+  }
+}

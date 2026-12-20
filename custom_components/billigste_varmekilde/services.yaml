@@ -1,0 +1,19 @@
+generate_report:
+  name: Generer fjernvarmerapport
+  description: Opdaterer og returnerer dags- og månedsopsummering for fjernvarme-effektivitet og afkøling.
+
+clear_pause:
+  name: Nulstil manuel pause
+  description: Fjerner aktiv manuel override-pause for én bestemt varmepumpe eller alle varmepumper.
+  fields:
+    entity_id:
+      name: Varmepumpe
+      description: Valgfri climate-entitet. Hvis tom, nulstilles pauser for alle enheder.
+      required: false
+      selector:
+        entity:
+          domain: climate
+
+evaluate_now:
+  name: Genberegn nu
+  description: Tvinger øjeblikkelig genberegning af varmepriser, COP, forvarmningsvindue og eventuel styring.

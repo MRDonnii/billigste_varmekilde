@@ -1,0 +1,221 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Billigste Varmekilde er allerede opsat."
+    },
+    "step": {
+      "user": {
+        "title": "Varmekilder og sensorer",
+        "description": "Vælg din primære varmekilde, elpris-sensor og udetemperatur-sensor.",
+        "data": {
+          "primary_source_type": "Primær varmekilde",
+          "primary_fixed_price": "Fast / reserve varmepris (kr/kWh)",
+          "primary_price_entity": "Prissensor for primær varmekilde (valgfri)",
+          "electricity_price_entity": "Aktuel elpris-sensor (inkl. tariffer og moms)",
+          "tomorrow_price_entity": "I-morgen elpris-sensor (valgfri)",
+          "outdoor_temp_entity": "Udetemperatur-sensor",
+          "outdoor_temp_backup_entity": "Reserve udetemperatur-sensor (valgfri)",
+          "price_resolution": "Prisopløsning ved tidsserier"
+        }
+      },
+      "cop": {
+        "title": "COP-kurve og hysterese",
+        "description": "Tilpas varmepumpens COP-kurve ved fire udetemperaturer samt margin og forsinkelse mod unødig skiften.",
+        "data": {
+          "cop_minus7": "COP ved −7 °C",
+          "cop_plus2": "COP ved +2 °C",
+          "cop_plus7": "COP ved +7 °C",
+          "cop_plus12": "COP ved +12 °C",
+          "price_margin": "Pris-margin før skift til varmepumpe (%)",
+          "min_on_delay_minutes": "Forsinkelse før tænding (min)",
+          "min_off_delay_minutes": "Forsinkelse før slukning (min)",
+          "heat_loss_w_per_k": "Husets varmetab (W/K)",
+          "heat_pump_capacity_kw": "Samlet varmepumpe-varmeeffekt (kW)",
+          "preheat_hours": "Forvarmningsvinduets længde (timer)",
+          "preheat_horizon_hours": "Søgehorisont for billigste vindue (timer)",
+          "preheat_max_outdoor_temp": "Maks. udetemperatur for forvarmning (°C)"
+        }
+      },
+      "control": {
+        "title": "Styring og sikkerhedsgrænser",
+        "description": "Vælg om integrationen kun skal give anbefalinger eller også styre varmepumper automatisk.",
+        "data": {
+          "control_mode": "Driftstilstand",
+          "heat_pump_entities": "Varmepumper (climate-entiteter)",
+          "room_thermostat_entities": "Tilknyttede rumtermostater (valgfri, samme rækkefølge)",
+          "door_window_entities": "Dør-/vinduessensorer som blokerer styring (valgfri)",
+          "vacation_entity": "Ferie- / hustilstand-entitet (valgfri)",
+          "vacation_state": "Tilstandsværdi der betyder ferie",
+          "lead_kelvin": "Temperaturforspring på varmepumpe (K)",
+          "preheat_kelvin": "Ekstra temperatur ved forvarmning (K)",
+          "default_target_temp": "Standard måltemperatur uden rumtermostat (°C)",
+          "max_target_temp": "Absolut maks. måltemperatur (°C)",
+          "manual_pause_minutes": "Pause efter manuel ændring (min)"
+        }
+      },
+      "district_heating": {
+        "title": "Fjernvarme-effektivitet og rapport (valgfri)",
+        "description": "Tilføj fjernvarmesensorer for at overvåge afkøling (ΔT) samt dags- og månedsopsummering. Alle felter er valgfrie.",
+        "data": {
+          "dh_supply_temp_entity": "Fremløbstemperatur-sensor (valgfri)",
+          "dh_return_temp_entity": "Returtemperatur-sensor (valgfri)",
+          "dh_energy_entity": "Fjernvarme energimåler i kWh (valgfri)",
+          "dh_volume_entity": "Fjernvarme volumenmåler i m³ (valgfri)",
+          "dh_hot_water_energy_entity": "Varmtvands-energiestimat i kWh (valgfri)",
+          "dh_min_cooling_k": "Mindste gode afkøling ΔT (K)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Indstillinger for Billigste Varmekilde",
+        "menu_options": {
+          "sources": "Varmekilder og sensorer",
+          "cop": "COP-kurve og hysterese",
+          "control": "Styring og sikkerhedsgrænser",
+          "district_heating": "Fjernvarme-effektivitet og rapport"
+        }
+      },
+      "sources": {
+        "title": "Varmekilder og sensorer",
+        "data": {
+          "primary_source_type": "Primær varmekilde",
+          "primary_fixed_price": "Fast / reserve varmepris (kr/kWh)",
+          "primary_price_entity": "Prissensor for primær varmekilde (valgfri)",
+          "electricity_price_entity": "Aktuel elpris-sensor (inkl. tariffer og moms)",
+          "tomorrow_price_entity": "I-morgen elpris-sensor (valgfri)",
+          "outdoor_temp_entity": "Udetemperatur-sensor",
+          "outdoor_temp_backup_entity": "Reserve udetemperatur-sensor (valgfri)",
+          "price_resolution": "Prisopløsning ved tidsserier"
+        }
+      },
+      "cop": {
+        "title": "COP-kurve og hysterese",
+        "data": {
+          "cop_minus7": "COP ved −7 °C",
+          "cop_plus2": "COP ved +2 °C",
+          "cop_plus7": "COP ved +7 °C",
+          "cop_plus12": "COP ved +12 °C",
+          "price_margin": "Pris-margin før skift til varmepumpe (%)",
+          "min_on_delay_minutes": "Forsinkelse før tænding (min)",
+          "min_off_delay_minutes": "Forsinkelse før slukning (min)",
+          "heat_loss_w_per_k": "Husets varmetab (W/K)",
+          "heat_pump_capacity_kw": "Samlet varmepumpe-varmeeffekt (kW)",
+          "preheat_hours": "Forvarmningsvinduets længde (timer)",
+          "preheat_horizon_hours": "Søgehorisont for billigste vindue (timer)",
+          "preheat_max_outdoor_temp": "Maks. udetemperatur for forvarmning (°C)"
+        }
+      },
+      "control": {
+        "title": "Styring og sikkerhedsgrænser",
+        "data": {
+          "control_mode": "Driftstilstand",
+          "heat_pump_entities": "Varmepumper (climate-entiteter)",
+          "room_thermostat_entities": "Tilknyttede rumtermostater (valgfri, samme rækkefølge)",
+          "door_window_entities": "Dør-/vinduessensorer som blokerer styring (valgfri)",
+          "vacation_entity": "Ferie- / hustilstand-entitet (valgfri)",
+          "vacation_state": "Tilstandsværdi der betyder ferie",
+          "lead_kelvin": "Temperaturforspring på varmepumpe (K)",
+          "preheat_kelvin": "Ekstra temperatur ved forvarmning (K)",
+          "default_target_temp": "Standard måltemperatur uden rumtermostat (°C)",
+          "max_target_temp": "Absolut maks. måltemperatur (°C)",
+          "manual_pause_minutes": "Pause efter manuel ændring (min)"
+        }
+      },
+      "district_heating": {
+        "title": "Fjernvarme-effektivitet og rapport",
+        "data": {
+          "dh_supply_temp_entity": "Fremløbstemperatur-sensor (valgfri)",
+          "dh_return_temp_entity": "Returtemperatur-sensor (valgfri)",
+          "dh_energy_entity": "Fjernvarme energimåler i kWh (valgfri)",
+          "dh_volume_entity": "Fjernvarme volumenmåler i m³ (valgfri)",
+          "dh_hot_water_energy_entity": "Varmtvands-energiestimat i kWh (valgfri)",
+          "dh_min_cooling_k": "Mindste gode afkøling ΔT (K)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "primary_source_type": {
+      "options": {
+        "fjernvarme": "Fjernvarme",
+        "gas": "Naturgas",
+        "olie": "Olie / Fyringsolie",
+        "andet": "Anden primær varmekilde"
+      }
+    },
+    "price_resolution": {
+      "options": {
+        "auto": "Automatisk (som sensoren leverer)",
+        "quarter": "Kvarterspriser",
+        "hour": "Timesnit"
+      }
+    },
+    "control_mode": {
+      "options": {
+        "anbefaling": "Kun anbefaling (styrer ingen enheder)",
+        "automatisk": "Automatisk styring (når Auto-skift er til)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "billigste_varmekilde": {
+        "name": "Billigste varmekilde"
+      },
+      "varmepumpe_pris": {
+        "name": "Varmepumpe varmepris"
+      },
+      "fjernvarme_pris": {
+        "name": "Primær varmepris"
+      },
+      "aktuel_cop": {
+        "name": "Aktuel COP"
+      },
+      "besparelse_procent": {
+        "name": "Besparelse procent"
+      },
+      "besparelse_kr_kwh": {
+        "name": "Besparelse pr. kWh"
+      },
+      "besparelse_pr_time": {
+        "name": "Estimeret besparelse pr. time"
+      },
+      "billigste_vindue": {
+        "name": "Billigste forvarmningsvindue"
+      },
+      "fjernvarme_afkoling": {
+        "name": "Fjernvarme afkøling"
+      },
+      "fjernvarme_rapport": {
+        "name": "Fjernvarme rapportstatus"
+      }
+    },
+    "binary_sensor": {
+      "varmepumpe_billigst": {
+        "name": "Varmepumpe billigst"
+      },
+      "forvarm_nu": {
+        "name": "Forvarm nu"
+      },
+      "god_afkoling": {
+        "name": "God afkøling"
+      }
+    },
+    "switch": {
+      "auto_skift": {
+        "name": "Automatisk skift"
+      }
+    },
+    "number": {
+      "pris_margin": {
+        "name": "Pris-margin"
+      },
+      "fjernvarme_pris": {
+        "name": "Fast primær varmepris"
+      }
+    }
+  }
+}
